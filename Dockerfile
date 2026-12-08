@@ -1,8 +1,19 @@
-FROM python:3.12-slim-buster
+FROM python:3.10-slim-bookworm
+
 WORKDIR /app
+
+# Install system dependencies first so code edits do not trigger re-installs
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    awscli \
+    ffmpeg \
+    libsm6 \
+    libxext6 \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
 COPY . /app
 
-RUN apt update -y && apt install awscli -y
-
-RUN apt-get update && apt-get install ffmpeg libsm6 libxext6 unzip -y && pip install -r requirements.txt
 CMD ["python3", "app.py"]

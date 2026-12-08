@@ -58,4 +58,4 @@ setuptools>=65.5.1 # Snyk vulnerability fix
 # pycocotools>=2.0.6  # COCO mAP
 # pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu132
 
--e .
+# -e .

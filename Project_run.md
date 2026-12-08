@@ -31,6 +31,12 @@ pip install -r requirements.txt
 ```bash
 python app.py
 ```
+
+OR 
+
+```bash
+python video_dashboard.py
+```
 Now,
 ```text
 open up you local host and port
